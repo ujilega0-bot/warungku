@@ -55,7 +55,7 @@
   <section class="hero">
     <div class="hero-content">
       <div class="hero-badge"><i class="fas fa-bolt"></i> Flash Sale Hari Ini!</div>
-      <h1>Belanja Senang,<br /><span>Harga Hemat</span></h1>
+      <h1>Belanja Enak,<br /><span>Harga Hemat</span></h1>
       <p>Dapatkan diskon hingga 50% untuk produk pilihan setiap hari</p>
       <button class="hero-btn" onclick="scrollToProducts()">
         <i class="fas fa-shopping-bag"></i> Belanja Sekarang
@@ -97,7 +97,85 @@
     </div>
   </main>
 
-  <!-- ===== CART SIDEBAR ===== -->
+  <!-- ===== ABOUT US ===== -->
+  <section class="about-section">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>Kenapa Memilih WarungKu?</h2>
+          <p>WarungKu adalah destinasi belanja online terpercaya yang menghadirkan pengalaman berbelanja yang mudah, cepat, dan menyenangkan. Kami berkomitmen untuk memberikan produk berkualitas dengan harga terbaik.</p>
+          <div class="about-features">
+            <div class="feature">
+              <i class="fas fa-shipping-fast"></i>
+              <h4>Pengiriman Cepat</h4>
+              <p>Pesanan Anda akan sampai dalam 30-60 menit di area Jakarta</p>
+            </div>
+            <div class="feature">
+              <i class="fas fa-shield-alt"></i>
+              <h4>Produk Berkualitas</h4>
+              <p>Kami hanya menjual produk fresh dan berkualitas tinggi</p>
+            </div>
+            <div class="feature">
+              <i class="fas fa-headset"></i>
+              <h4>Layanan 24/7</h4>
+              <p>Tim customer service kami siap membantu kapan saja</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <img src="gambar/OIP.jpg" alt="WarungKu Store" onerror="this.style.display='none'">
+          <div class="about-emoji">🏪</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Apa Kata Pelanggan Kami?</h2>
+        <p>Ribuan pelanggan puas dengan layanan WarungKu</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+          <p>"Pesanan selalu sampai tepat waktu, produk fresh dan harganya sangat terjangkau. Recommended banget!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩‍💼</div>
+            <div>
+              <div class="author-name">Sari Indah</div>
+              <div class="author-title">Ibu Rumah Tangga</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+          <p>"Aplikasi mudah digunakan, pembayaran QRIS cepat dan aman. Sudah jadi langganan sejak 2 tahun lalu."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨‍💻</div>
+            <div>
+              <div class="author-name">Ahmad Rahman</div>
+              <div class="author-title">Karyawan Swasta</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+          <p>"COD sangat membantu, bayar pas barang diterima. Kurir ramah dan profesional. Terima kasih WarungKu!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩‍🎓</div>
+            <div>
+              <div class="author-name">Maya Sari</div>
+              <div class="author-title">Mahasiswa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
   <div class="cart-overlay" id="cartOverlay"></div>
   <aside class="cart-sidebar" id="cartSidebar">
     <div class="cart-header">
@@ -128,6 +206,9 @@
       </div>
       <button class="checkout-btn" id="checkoutBtn">
         <i class="fas fa-credit-card"></i> Lanjut Checkout
+      </button>
+      <button class="clear-cart-btn" id="clearCartBtn">
+        <i class="fas fa-trash"></i> Kosongkan Keranjang
       </button>
     </div>
   </aside>
@@ -173,6 +254,14 @@
             <div class="pay-info">
               <strong>QRIS</strong>
               <small>Scan QR Code untuk bayar</small>
+            </div>
+            <div class="pay-check"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="payment-method" id="payCod">
+            <div class="pay-icon">💵</div>
+            <div class="pay-info">
+              <strong>Cash on Delivery (COD)</strong>
+              <small>Bayar saat barang diterima</small>
             </div>
             <div class="pay-check"><i class="fas fa-check-circle"></i></div>
           </div>
@@ -261,6 +350,27 @@
             </div>
           </div>
 
+          <div class="cod-box hidden" id="codBox">
+            <div class="cod-header">Pembayaran Cash on Delivery (COD)</div>
+            <div class="cod-total" id="codTotal">Rp 0</div>
+            <div class="cod-info">
+              <div class="cod-note">
+                <i class="fas fa-info-circle"></i>
+                <strong>Pembayaran dilakukan kepada kurir saat barang diterima.</strong><br>
+                Pastikan Anda memiliki uang tunai sesuai nominal pesanan. Kurir akan memberikan struk pembayaran sebagai bukti.
+              </div>
+              <div class="cod-benefits">
+                <h5>Keuntungan COD:</h5>
+                <ul>
+                  <li>✅ Aman dan nyaman, bayar setelah terima barang</li>
+                  <li>💰 Tidak perlu transfer atau bayar online</li>
+                  <li>🚚 Kurir terpercaya langsung dari WarungKu</li>
+                  <li>🔒 Garansi keamanan dan kepuasan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
           <div class="step-nav">
             <button class="step-btn back-btn" id="backToStep1"><i class="fas fa-arrow-left"></i> Kembali</button>
             <button class="step-btn confirm-btn" id="confirmPayBtn"><i class="fas fa-check"></i> Konfirmasi Bayar</button>
@@ -303,8 +413,8 @@
           </div>
           <div class="receipt-divider dashed"></div>
           <div class="receipt-payment">
-            <div class="r-pay-row"><span>Metode Bayar</span><span>QRIS</span></div>
-            <div class="r-pay-row"><span>Status</span><span class="paid-badge">✅ LUNAS</span></div>
+            <div class="r-pay-row"><span>Metode Bayar</span><span id="rPaymentMethod">QRIS</span></div>
+            <div class="r-pay-row"><span>Status</span><span id="rPaymentStatus" class="paid-badge">✅ LUNAS</span></div>
           </div>
           <div class="receipt-divider dashed"></div>
           <div id="rNote" class="receipt-note-section"></div>
@@ -312,7 +422,7 @@
             <div class="rf-thanks">Terima kasih telah berbelanja!</div>
             <div class="rf-sub">Pesanan akan segera diproses 😊</div>
             <div class="rf-contact">
-              <i class="fab fa-whatsapp"></i> wa.me/628294519516
+              <i class="fab fa-whatsapp"></i> wa.me/6288294519516
             </div>
             <div class="receipt-barcode">
               <div class="barcode-lines">
@@ -338,6 +448,63 @@
     </div>
   </div>
 
+  <!-- ===== CONTACT ===== -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-content">
+        <div class="contact-text">
+          <h2>Hubungi Kami</h2>
+          <p>Butuh bantuan? Tim customer service kami siap membantu 24/7</p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fab fa-whatsapp"></i>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>+62 882-9451-9516</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Jam Operasional</strong>
+                <span>08.00 - 22.00 WIB</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Alamat</strong>
+                <span>Jakarta, Indonesia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3>Kirim Pesan</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <input type="text" id="contactName" placeholder="Nama Anda" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="contactEmail" placeholder="Email Anda" required>
+            </div>
+            <div class="form-group">
+              <textarea id="contactMessage" placeholder="Pesan Anda..." rows="4" required></textarea>
+            </div>
+            <button type="submit" class="contact-btn">
+              <i class="fas fa-paper-plane"></i> Kirim Pesan
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
   <!-- ===== TOAST NOTIFICATION ===== -->
   <div class="toast" id="toast"></div>
 
@@ -349,7 +516,7 @@
         <p>Belanja nyaman, harga bersahabat. Kepuasan pelanggan adalah prioritas kami.</p>
       </div>
       <div class="footer-info">
-        <div><i class="fab fa-whatsapp"></i> 0829-4519-516</div>
+        <div><i class="fab fa-whatsapp"></i> 628829-4519-516</div>
         <div><i class="fas fa-clock"></i> Buka 08.00 – 22.00 WIB</div>
         <div><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</div>
       </div>
